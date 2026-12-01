@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Tax Ledger, Return Losses and Audit Trail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5FAFC"/>
+      <stop offset="100%" stop-color="#E4F3FA"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F8FC"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B365D"/>
+      <stop offset="100%" stop-color="#005A9C"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1B365D" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="670" cy="80" r="140" fill="#60C1E5" opacity="0.12"/>
+  <circle cx="140" cy="390" r="160" fill="#005A9C" opacity="0.08"/>
+
+  <!-- Main Tax & Audit Ledger Card -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="68" width="380" height="314" rx="20" fill="url(#card)" stroke="#C6DFEC" stroke-width="2"/>
+    <rect x="120" y="68" width="380" height="58" rx="20" fill="url(#navy)"/>
+    <rect x="120" y="106" width="380" height="20" fill="url(#navy)"/>
+    <circle cx="154" cy="97" r="7" fill="#60C1E5"/>
+    <rect x="172" cy="91" y="91" width="145" height="12" rx="6" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="424" y="87" width="52" height="20" rx="10" fill="#60C1E5" opacity="0.35"/>
+
+    <!-- Ledger rows -->
+    <g>
+      <rect x="148" y="152" width="324" height="44" rx="10" fill="#FFFFFF" stroke="#D7E8F2"/>
+      <circle cx="173" cy="174" r="11" fill="#E8F6FA"/>
+      <path d="M168 174l4 4 7-8" fill="none" stroke="#138768" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="196" y="165" width="120" height="9" rx="4.5" fill="#1B365D" opacity="0.8"/>
+      <rect x="196" y="180" width="76" height="7" rx="3.5" fill="#68758A" opacity="0.45"/>
+      <rect x="378" y="166" width="74" height="16" rx="8" fill="#DFF5ED"/>
+
+      <rect x="148" y="208" width="324" height="44" rx="10" fill="#FFFFFF" stroke="#D7E8F2"/>
+      <circle cx="173" cy="230" r="11" fill="#E8F6FA"/>
+      <path d="M168 230l4 4 7-8" fill="none" stroke="#138768" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="196" y="221" width="140" height="9" rx="4.5" fill="#1B365D" opacity="0.8"/>
+      <rect x="196" y="236" width="88" height="7" rx="3.5" fill="#68758A" opacity="0.45"/>
+      <rect x="378" y="222" width="74" height="16" rx="8" fill="#E8F6FA"/>
+
+      <rect x="148" y="264" width="324" height="44" rx="10" fill="#FFFFFF" stroke="#D7E8F2"/>
+      <circle cx="173" cy="286" r="11" fill="#FEE6E6"/>
+      <path d="M168 286h10M172 281l-4 5 4 5" fill="none" stroke="#E13C4A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="196" y="277" width="115" height="9" rx="4.5" fill="#1B365D" opacity="0.8"/>
+      <rect x="196" y="292" width="95" height="7" rx="3.5" fill="#68758A" opacity="0.45"/>
+      <rect x="378" y="278" width="74" height="16" rx="8" fill="#FEE6E6"/>
+    </g>
+
+    <!-- Footer hash bar -->
+    <rect x="148" y="328" width="220" height="28" rx="8" fill="#E8F6FA"/>
+    <rect x="162" y="338" width="160" height="8" rx="4" fill="#005A9C" opacity="0.5"/>
+    <rect x="382" y="328" width="90" height="28" rx="8" fill="#005A9C"/>
+    <rect x="400" y="338" width="54" height="8" rx="4" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+
+  <!-- Return Freight Parcel + Two-way Arrows -->
+  <g filter="url(#shadow)">
+    <rect x="536" y="96" width="174" height="136" rx="18" fill="#FFFFFF" stroke="#C6DFEC" stroke-width="2"/>
+    <rect x="576" y="130" width="94" height="68" rx="10" fill="#D59B62"/>
+    <rect x="576" y="130" width="94" height="22" rx="8" fill="#E3AD74"/>
+    <rect x="613" y="130" width="20" height="68" fill="#005A9C" opacity="0.85"/>
+    <path d="M558 118h118M666 110l12 8-12 8" fill="none" stroke="#005A9C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M686 212H568M578 204l-12 8 12 8" fill="none" stroke="#E13C4A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Security Audit Lock Badge -->
+  <g filter="url(#shadow)">
+    <rect x="536" y="254" width="174" height="128" rx="18" fill="url(#navy)"/>
+    <path d="M602 310v-14a21 21 0 0 1 42 0v14" fill="none" stroke="#60C1E5" stroke-width="6" stroke-linecap="round"/>
+    <rect x="588" y="308" width="70" height="50" rx="12" fill="#60C1E5"/>
+    <circle cx="623" cy="330" r="7" fill="#1B365D"/>
+    <rect x="620" y="333" width="6" height="13" rx="3" fill="#1B365D"/>
+  </g>
+</svg>

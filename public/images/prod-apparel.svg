@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Apparel product thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8F6FA"/>
+      <stop offset="100%" stop-color="#D4ECF5"/>
+    </linearGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1B365D" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#s)">
+    <path d="M135 88h130l45 48-28 38-22-16v154H140V158l-22 16-28-38z" fill="#1B365D" rx="12"/>
+    <path d="M168 88c10 26 54 26 64 0" fill="none" stroke="#60C1E5" stroke-width="6" stroke-linecap="round"/>
+    <path d="M200 108v74" stroke="#60C1E5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="200" cy="128" r="4" fill="#A0E0EF"/>
+    <circle cx="200" cy="150" r="4" fill="#A0E0EF"/>
+    <circle cx="200" cy="172" r="4" fill="#A0E0EF"/>
+    <rect x="148" y="218" width="104" height="58" rx="10" fill="#F5FAFC" opacity="0.12"/>
+  </g>
+</svg>
