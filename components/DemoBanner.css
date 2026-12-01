@@ -1,0 +1,40 @@
+.mg-demo-banner {
+  width: 100%;
+  background: #fffbeb;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.mg-app.dark .mg-demo-banner {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+  color: var(--muted);
+}
+
+.mg-demo-banner-inner {
+  max-width: 1700px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  min-width: 0;
+}
+
+.mg-demo-banner-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e6ad24;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .mg-demo-banner {
+    font-weight: 500;
+  }
+}

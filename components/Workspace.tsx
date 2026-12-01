@@ -9,6 +9,7 @@ import Brand from "./Brand";
 import Dashboard from "./Dashboard";
 import Login from "./Login";
 import Workflows from "./Workflows";
+import { DemoBanner } from "./DemoBanner";
 import "./shell.css";
 
 const groups:Array<[string,Array<[string,string,LucideIcon]>]>=[
@@ -41,6 +42,7 @@ export default function Workspace({page}:{page:string}){
  <nav>{navs.map(([group,items])=>items.length>0&&<section key={group}><small>{group}</small>{items.map(([key,label,Icon])=><Link key={key} title={label} href={link(key)} className={page===key||(overview&&key==="dashboard")?"active":""}><Icon size={18}/><span>{label}</span></Link>)}</section>)}</nav>
  <div className="mg-profile"><span className="mg-avatar">{clerk?"BC":"BO"}</span><div><b>{session?.name??"Demo workspace"}</b><small>{clerk?"Billing Clerk":"Business Owner"}</small></div>{session?<button aria-label="Sign out" onClick={async()=>{await demo.logout();router.push("/login")}}><LogOut size={16}/></button>:<Link aria-label="Sign in" href="/login"><ArrowRight size={16}/></Link>}</div></aside>
  <section className="mg-main"><header className="mg-top"><button className="mg-collapse" aria-label="Toggle sidebar" onClick={()=>showMobile(!mobile)}><Menu size={18}/></button><span className="mg-crumb">Workspace <i>/</i> <b>{title}</b></span><div className="mg-tools"><span className="mg-demo"><i/> Demo mode</span><button title="Search workspace" aria-label="Search workspace" onClick={()=>toggle("search")}><Search/></button><button aria-label="Review notifications" onClick={()=>toggle("alerts")}><Bell/></button><button aria-label="Switch theme" onClick={()=>{theme(!dark);localStorage.setItem("mg-theme",dark?"light":"dark")}}>{dark?<Sun/>:<Moon/>}</button><Link className="mg-primary" href={link("orders?action=import")}><Upload size={16}/> Import orders</Link></div></header>
+ <DemoBanner />
  {panel==="search"&&<div className="mg-pop"><label>Search workspace<input autoFocus value={query} onChange={e=>search(e.target.value)} placeholder="Find a page…"/></label>{navs.flatMap(g=>g[1]).filter(n=>n[1].toLowerCase().includes(query.toLowerCase())).map(([k,l])=><Link href={link(k)} key={k} onClick={()=>setPanel("")}>{l}<ChevronRight size={14}/></Link>)}{!navs.flatMap(g=>g[1]).some(n=>n[1].toLowerCase().includes(query.toLowerCase()))&&<p>No pages found.</p>}</div>}
  {panel==="alerts"&&<div className="mg-pop"><b>Review queue</b><Link href={link("reconciliation")}>{demo.results.filter(r=>r.status.toLowerCase()!=="matched"&&!demo.notes[r.key]?.resolved).length} open discrepancies <ChevronRight size={14}/></Link></div>}
  <main className="mg-content">{denied?<div className="mg-card"><ShieldCheck/><h1>Access denied</h1><p>This page requires a different demo role.</p><Link href={link("dashboard")}>Open my dashboard</Link></div>:overview?<Dashboard clerk={clerk} link={link}/>:<Workflows page={page}/>}</main>
