@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -9,3 +10,7 @@ body {
   color: #1B365D;
   font-family: Arial, Helvetica, sans-serif;
 }
+
+html{scrollbar-width:thin;scrollbar-color:#728397 transparent}html[style*="dark"]{scrollbar-color:#666 #101010}body{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+
+html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{background:#8ea4b3;border-radius:8px}html::-webkit-scrollbar-track{background:#f5fafc}html[style*="dark"]::-webkit-scrollbar-thumb{background:#5a5a5a}html[style*="dark"]::-webkit-scrollbar-track{background:#101010}

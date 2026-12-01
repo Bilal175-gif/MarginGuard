@@ -23,6 +23,7 @@ export default function Workspace({page}:{page:string}){
  const [mobile,showMobile]=useState(false),[dark,theme]=useState(false),[panel,setPanel]=useState(""),[query,search]=useState("");
  const home=page==="home", isLogin=page==="login", clerk=session?.role==="Clerk", overview=home||page==="dashboard"||page==="clerk/dashboard";
  useEffect(()=>{theme(localStorage.getItem("mg-theme")==="dark");},[]);
+ useEffect(()=>{document.documentElement.style.colorScheme=dark?"dark":"light";},[dark]);
  useEffect(()=>{if(demo.ready&&!home&&!isLogin&&!session) router.replace("/login?next="+encodeURIComponent("/"+page));},[demo.ready,home,isLogin,session,router,page]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==="Escape"){setPanel("");showMobile(false)}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[]);
  const title=overview?"Overview":groups.flatMap(g=>g[1]).find(n=>n[0]===page)?.[1]??"Workspace";
