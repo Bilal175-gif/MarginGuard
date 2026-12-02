@@ -1,0 +1,135 @@
+@media (any-hover: hover) and (any-pointer: fine) {
+  html.mg-custom-cursor-active,
+  html.mg-custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  html.mg-custom-cursor-active
+    input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  html.mg-custom-cursor-active textarea,
+  html.mg-custom-cursor-active select {
+    cursor: auto !important;
+  }
+}
+
+.mg-cursor-dot,
+.mg-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+  mix-blend-mode: difference;
+  will-change: transform, opacity;
+  transition: opacity 150ms ease;
+}
+
+.mg-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.mg-cursor-ring {
+  width: 0;
+  height: 0;
+}
+
+.mg-cursor-ring-visual {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 9999px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45), 0 0 4px rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transform: scale(1);
+  transition:
+    width 200ms ease,
+    height 200ms ease,
+    margin 200ms ease,
+    transform 120ms ease,
+    box-shadow 200ms ease;
+}
+
+.mg-cursor-ring.is-hovering .mg-cursor-ring-visual {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.6), 0 0 6px rgba(255, 255, 255, 0.35);
+}
+
+.mg-cursor-ring.is-pressed .mg-cursor-ring-visual {
+  transform: scale(0.85);
+}
+
+.mg-cursor-plus {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 200ms ease, transform 200ms ease;
+  user-select: none;
+}
+
+.mg-cursor-ring.is-hovering .mg-cursor-plus {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-cursor-dot,
+  .mg-cursor-ring,
+  .mg-cursor-ring-visual,
+  .mg-cursor-plus {
+    transition: none !important;
+  }
+}
+
+.mg-haptics-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #101e30;
+  color: #ffffff;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.mg-haptics-pill:hover {
+  background: #1b365d;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.mg-haptics-pill.is-off {
+  background: #ffffff;
+  color: #101e30;
+  border-color: rgba(16, 30, 48, 0.2);
+}
+
+.mg-haptics-pill.is-off:hover {
+  background: #f1f5f9;
+}
