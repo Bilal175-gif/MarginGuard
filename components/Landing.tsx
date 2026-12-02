@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowRight, Check, ChevronRight, CircleAlert, Menu, Send, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronRight, CircleAlert, Menu, Moon, Send, Sun, X } from "lucide-react";
 import Brand from "./Brand";
+import { ContainerScroll } from "./ui/container-scroll-animation";
 import { finance, defaultPolicy } from "@/lib/finance";
 import type { Order } from "@/lib/types";
 import "./landing.css";
@@ -31,25 +32,56 @@ export default function Landing() {
   const [discount, setDiscount] = useState(10);
   const [mobile, setMobile] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  useEffect(()=>{setTheme(localStorage.getItem("mg-theme")==="light"?"light":"dark");},[]);
+  const [motionReady, setMotionReady] = useState(false);
+  useEffect(() => {
+    setTheme(localStorage.getItem("mg-theme") === "light" ? "light" : "dark");
+  }, []);
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(
+      ".landing .lp-hero-copy, .landing .lp-scroll-title, .landing .lp-scroll-preview, " +
+      ".landing .lp-section-head, .landing .lp-stage-list, .landing .lp-stage-preview, " +
+      ".landing .lp-reconcile-card, .landing .lp-calculator, .landing .lp-cap-grid article, " +
+      ".landing .lp-chat, .landing .lp-faq details, .landing .lp-final"
+    ));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+    elements.forEach((element) => element.classList.add("lp-reveal"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("lp-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    elements.forEach((element) => observer.observe(element));
+    const frame = window.requestAnimationFrame(() => setMotionReady(true));
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      elements.forEach((element) => element.classList.remove("lp-reveal", "lp-visible"));
+    };
+  }, []);
   function toggleTheme(){const next=theme==="dark"?"light":"dark";setTheme(next);localStorage.setItem("mg-theme",next);}
   const calculation = finance({ ...sampleOrder, discount: Math.round(sampleOrder.price * discount) / 100 }, { ...defaultPolicy, minProfit: 500, minMargin: 15 });
   const active = stages[stage];
   return (
-    <div className={`landing ${theme}`}>
+    <div className={`landing ${theme} ${motionReady ? "motion-ready" : ""}`}>
       <header className="lp-header" id="top">
         <Link className="lp-brand" href="/" aria-label="MarginGuard home"><Brand /></Link>
-        <nav className={mobile ? "open" : ""} aria-label="Main navigation">
+        <nav id="lp-navigation" className={mobile ? "open" : ""} aria-label="Main navigation">
           <a href="#product" onClick={() => setMobile(false)}>Product</a>
           <a href="#how-it-works" onClick={() => setMobile(false)}>How it works</a>
           <a href="#margin-check" onClick={() => setMobile(false)}>Margin Guard</a>
           <a href="#faq" onClick={() => setMobile(false)}>FAQ</a>
         </nav>
         <div className="lp-header-actions">
-          <button type="button" className="lp-theme" onClick={toggleTheme}>{theme === "dark" ? "Light mode" : "Dark mode"}</button>
+          <button type="button" className="lp-theme" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
           <Link href="/login" className="lp-signin">Sign in</Link>
           <Link href="/demo" className="lp-button lp-button-light">Open demo <ArrowRight size={16} /></Link>
-          <button type="button" className="lp-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
+          <button type="button" className="lp-menu" aria-label={mobile ? "Close menu" : "Open menu"} aria-controls="lp-navigation" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
         </div>
       </header>
 
@@ -66,7 +98,8 @@ export default function Landing() {
             </div>
             <small>Interactive prototype · Financial figures shown below are fictional examples</small>
           </div>
-          <div className="lp-preview" id="product" aria-label="Illustrative MarginGuard product preview">
+          <ContainerScroll titleComponent={<div className="lp-scroll-title"><span className="lp-eyebrow">FOLLOW THE MONEY</span><h2>One parcel. Every rupee.</h2><p>Scroll to follow the dashboard from sale to settlement.</p></div>}>
+          <div className="lp-preview lp-scroll-preview" id="product" aria-label="Illustrative MarginGuard product preview">
             <aside className="lp-preview-side">
               <Brand />
               <span className="lp-preview-org">Lahore Goods <span>⌄</span></span>
@@ -87,6 +120,7 @@ export default function Landing() {
               </div>
             </div>
           </div>
+          </ContainerScroll>
         </section>
 
         <section className="lp-section lp-journey" id="how-it-works"><div className="lp-section-head"><span className="lp-eyebrow">FOLLOW ONE PARCEL. CATCH THE LEAK.</span><h2>From order to payout.</h2><p>Click through the trail to see what gets checked at each step.</p></div><div className="lp-journey-layout"><div className="lp-stage-list">{stages.map((item,index)=><button key={item.title} className={index===stage?"active":""} onClick={()=>setStage(index)}><span>{String(index+1).padStart(2,"0")}</span><b>{item.title}</b><ChevronRight size={18}/></button>)}</div><div className="lp-stage-preview"><span className="lp-eyebrow">{active.eyebrow}</span><div className="lp-parcel"><div><small>ORDER REFERENCE</small><b>MG-10428</b></div><div><small>TRACKING</small><b>PK8076001</b></div></div><div className="lp-stage-figure"><span>{active.state}</span><strong>{active.figure}</strong></div><p>{active.detail}</p><span className="lp-sample">Illustrative sample record</span></div></div></section>
