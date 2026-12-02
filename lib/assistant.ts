@@ -38,7 +38,7 @@ export function getPageGuide(page: string): PageGuide {
     case "orders":
       return {
         title: "Orders & CSV Register",
-        summary: "Log COD/Digital orders or import up to 500 CSV rows at once.",
+        summary: "Log COD/Digital orders or import up to 1,000 CSV rows at once.",
         prompts: [
           "How do I import orders CSV?",
           "Which orders are losing money?",
@@ -298,7 +298,7 @@ export function buildAssistantReply(rawQuery: string, page: string, data: Data):
   // 6. Orders & CSV Import
   if (/(order|csv|import|upload|tracking|add)/.test(lower)) {
     return {
-      text: `You have ${stats.totalOrders} orders in the workspace (${stats.deliveredCount} delivered). On the Orders page you can add a single order or bulk-import up to 500 validated CSV rows — duplicate references or policy-violating discounts are automatically rejected.`,
+      text: `You have ${stats.totalOrders} orders in the workspace (${stats.deliveredCount} delivered). On the Orders page you can add a single order or bulk-import up to 1,000 validated CSV rows — duplicate references or policy-violating discounts are automatically rejected.`,
       image: DEMO_VISUALS.orders,
       imageCaption: "Validated order register & CSV bulk uploader",
       metrics: [

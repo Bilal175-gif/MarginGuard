@@ -39,8 +39,9 @@ create table if not exists public.couriers (
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(), organization_id uuid not null references public.organizations(id) on delete cascade,
   reference text not null, tracking text not null, product_id uuid,
-  courier_id uuid, channel text not null, ordered_on date not null,
+  courier_id uuid, channel text not null, ordered_on date not null, delivered_on date,
   status text not null check (status in ('Pending','Shipped','Delivered','Returned','Cancelled')),
+  constraint delivered_date_required check (status<>'Delivered' or delivered_on is not null),
   method text not null check (method in ('COD','Digital')),
   taxpayer text not null check (taxpayer in ('Active','Non-filer')),
   quantity integer not null check (quantity between 1 and 10000),

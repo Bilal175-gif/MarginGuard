@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, Check, ChevronRight, CircleAlert, Menu, Send, X } from "lucide-react";
 import Brand from "./Brand";
 import { finance, defaultPolicy } from "@/lib/finance";
@@ -10,7 +10,7 @@ import "./landing.css";
 
 const stages = [
   { title: "Import order", eyebrow: "01 · SALE", detail: "A COD parcel leaves your store. MarginGuard records its selling price, trusted costs and tracking reference.", state: "Order delivered", figure: "PKR 3,490" },
-  { title: "Match settlement", eyebrow: "02 · PAYOUT", detail: "The courier settlement is matched to the same tracking reference, even when a payout arrives in parts.", state: "Expected payout", figure: "PKR 3,172" },
+  { title: "Match settlement", eyebrow: "02 · PAYOUT", detail: "The courier settlement is matched to the same tracking reference, even when a payout arrives in parts.", state: "Expected payout", figure: "PKR 2,898.18" },
   { title: "Flag discrepancy", eyebrow: "03 · REVIEW", detail: "An unexplained deduction creates a clear variance to investigate, with the original order alongside it.", state: "Underpaid", figure: "− PKR 200" },
   { title: "Investigate", eyebrow: "04 · RESOLVE", detail: "Record what happened and keep the discrepancy visible until the money is actually accounted for.", state: "Investigation open", figure: "PKR 200" },
 ];
@@ -31,6 +31,8 @@ export default function Landing() {
   const [discount, setDiscount] = useState(10);
   const [mobile, setMobile] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(()=>{setTheme(localStorage.getItem("mg-theme")==="light"?"light":"dark");},[]);
+  function toggleTheme(){const next=theme==="dark"?"light":"dark";setTheme(next);localStorage.setItem("mg-theme",next);}
   const calculation = finance({ ...sampleOrder, discount: Math.round(sampleOrder.price * discount) / 100 }, { ...defaultPolicy, minProfit: 500, minMargin: 15 });
   const active = stages[stage];
   return (
@@ -44,7 +46,7 @@ export default function Landing() {
           <a href="#faq" onClick={() => setMobile(false)}>FAQ</a>
         </nav>
         <div className="lp-header-actions">
-          <button type="button" className="lp-theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? "Light mode" : "Dark mode"}</button>
+          <button type="button" className="lp-theme" onClick={toggleTheme}>{theme === "dark" ? "Light mode" : "Dark mode"}</button>
           <Link href="/login" className="lp-signin">Sign in</Link>
           <Link href="/demo" className="lp-button lp-button-light">Open demo <ArrowRight size={16} /></Link>
           <button type="button" className="lp-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <Menu />}</button>
@@ -89,7 +91,7 @@ export default function Landing() {
 
         <section className="lp-section lp-journey" id="how-it-works"><div className="lp-section-head"><span className="lp-eyebrow">FOLLOW ONE PARCEL. CATCH THE LEAK.</span><h2>From order to payout.</h2><p>Click through the trail to see what gets checked at each step.</p></div><div className="lp-journey-layout"><div className="lp-stage-list">{stages.map((item,index)=><button key={item.title} className={index===stage?"active":""} onClick={()=>setStage(index)}><span>{String(index+1).padStart(2,"0")}</span><b>{item.title}</b><ChevronRight size={18}/></button>)}</div><div className="lp-stage-preview"><span className="lp-eyebrow">{active.eyebrow}</span><div className="lp-parcel"><div><small>ORDER REFERENCE</small><b>MG-10428</b></div><div><small>TRACKING</small><b>PK8076001</b></div></div><div className="lp-stage-figure"><span>{active.state}</span><strong>{active.figure}</strong></div><p>{active.detail}</p><span className="lp-sample">Illustrative sample record</span></div></div></section>
 
-        <section className="lp-section lp-reconcile"><div><span className="lp-eyebrow">RECONCILIATION</span><h2>A delivered parcel is not a paid parcel.</h2><p>One settlement row can reveal a missing amount that a storefront dashboard cannot show.</p></div><div className="lp-reconcile-card"><span>ILLUSTRATIVE EXAMPLE · MG-10428</span><div><small>Expected courier payout</small><b>PKR 3,172</b></div><div><small>Received payout</small><b>PKR 2,972</b></div><div className="loss"><small>Amount to investigate</small><b>− PKR 200</b></div><p>Opening an investigation does not count as recovered cash.</p></div></section>
+        <section className="lp-section lp-reconcile"><div><span className="lp-eyebrow">RECONCILIATION</span><h2>A delivered parcel is not a paid parcel.</h2><p>One settlement row can reveal a missing amount that a storefront dashboard cannot show.</p></div><div className="lp-reconcile-card"><span>ILLUSTRATIVE EXAMPLE · MG-10428</span><div><small>Expected courier payout</small><b>PKR 2,898.18</b></div><div><small>Received payout</small><b>PKR 2,698.18</b></div><div className="loss"><small>Amount to investigate</small><b>− PKR 200</b></div><p>Opening an investigation does not count as recovered cash.</p></div></section>
 
         <section className="lp-section lp-margin" id="margin-check"><div><span className="lp-eyebrow">MARGIN GUARD PREVIEW</span><h2>Know the profit before you approve the discount.</h2><p>Change the sample discount. The calculation uses the same paisa-based finance engine as the demonstration workspace.</p><small>Competition tax assumptions: active COD 2%, active digital 1%, non-filer COD 4%, non-filer digital 2%.</small></div><div className="lp-calculator"><div className="lp-calculator-top"><span>Sample order MG-10428</span><b>PKR 3,490</b></div><label htmlFor="lp-discount">Discount <strong>{discount}%</strong></label><input id="lp-discount" type="range" min="0" max="60" value={discount} onChange={e=>setDiscount(Number(e.target.value))}/><div className="lp-calc-result"><span>Contribution profit</span><b><Money value={calculation.profit}/></b></div><div className={calculation.approved?"lp-safe":"lp-unsafe"}>{calculation.approved?<Check size={18}/>:<CircleAlert size={18}/>} {calculation.approved?"Meets sample policy":"Fails sample policy"}</div><small>Sample policy: minimum PKR 500 profit and 15% margin. Preview only.</small></div></section>
 

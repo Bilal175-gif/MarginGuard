@@ -1,0 +1,2 @@
+export function csvEscape(value:string|number|null|undefined){let text=String(value??"");if(/^[\s]*[=+@-]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';}
+export function csvResponse(filename:string,headers:string[],rows:(string|number|null|undefined)[][]){const text=[headers,...rows].map(row=>row.map(csvEscape).join(",")).join("\r\n");return new Response("\uFEFF"+text,{headers:{"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename="${filename}"`,"Cache-Control":"no-store"}});}

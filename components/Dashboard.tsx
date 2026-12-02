@@ -42,11 +42,13 @@ export default function Dashboard({
     exceptions = demo.results.filter(
       (r) => r.status.toLowerCase() !== "matched" && !demo.notes[r.key]?.resolved
     );
-  const weeks = [0, 1, 2, 3].map((i) =>
-    metrics
-      .filter((x) => Math.min(3, Math.floor((Number(x.order.date.slice(8, 10)) - 1) / 7)) === i)
-      .reduce((s, x) => s + x.f.profit, 0)
-  );
+  const weekStart = (date: string) => {
+    const day = new Date(`${date}T00:00:00Z`);
+    day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+    return day.toISOString().slice(0, 10);
+  };
+  const weekKeys = [...new Set(orders.map(o => weekStart(o.date)))].sort().slice(-4);
+  const weeks = weekKeys.map(key => metrics.filter(x => weekStart(x.order.date) === key).reduce((sum, x) => sum + x.f.profit, 0));
   const max = Math.max(1, ...weeks.map(Math.abs));
   const totalCosts = Math.max(0, revenue - profit);
   const courier = metrics.reduce((sum, x) => sum + x.order.courierFee, 0);
@@ -73,7 +75,7 @@ export default function Dashboard({
     {
       kicker: "01 · ORDER REGISTER",
       title: "Log & import orders",
-      desc: "Validate tracking IDs, COD/Digital mix & bulk CSVs up to 500 rows.",
+      desc: "Validate tracking IDs, COD/Digital mix & bulk CSVs up to 1,000 rows.",
       img: DEMO_VISUALS.orders,
       href: link("orders"),
     },
@@ -215,7 +217,7 @@ export default function Dashboard({
               </p>
             </div>
             <span className="mg-dotlegend">
-              <i /> November 2026
+              <i /> {weekKeys.length ? `${weekKeys[0]} to ${weekKeys[weekKeys.length-1]}` : "No orders yet"}
             </span>
           </div>
           <div className="mg-chart">
@@ -223,16 +225,14 @@ export default function Dashboard({
               <div className="mg-chart-col" key={i}>
                 <span>
                   {clerk
-                    ? delivered.filter(
-                        (o) => Math.min(3, Math.floor((Number(o.date.slice(8, 10)) - 1) / 7)) === i
-                      ).length
+                    ? delivered.filter((o) => weekStart(o.date) === weekKeys[i]).length
                     : money(v)}
                 </span>
                 <div className="mg-chart-track">
                   <div style={{ height: Math.max(4, Math.round((Math.abs(v) / max) * 100)) + "%" }} />
                 </div>
                 <small>
-                  Nov {i * 7 + 1}–{i === 3 ? 30 : (i + 1) * 7}
+                  {weekKeys[i]?.slice(5)}
                 </small>
               </div>
             ))}
