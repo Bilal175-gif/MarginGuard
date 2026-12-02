@@ -11,7 +11,7 @@ declare
 begin
   if current_user_id is null then
     raise exception 'Authentication required';
-  end;
+  end if;
 
   select organization_id
   into existing_org
@@ -22,11 +22,11 @@ begin
 
   if existing_org is not null then
     return existing_org;
-  end;
+  end if;
 
   if char_length(trim(org_name)) < 2 or char_length(trim(org_name)) > 100 then
     raise exception 'Invalid organization name';
-  end;
+  end if;
 
   insert into public.organizations(name)
   values(trim(org_name))
