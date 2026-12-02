@@ -1,0 +1,2 @@
+import { adminClient, apiOk, dbFailure, isResponse, requireContext } from "@/lib/server";
+export async function GET(){const context=await requireContext(true);if(isResponse(context))return context;const{data,error}=await adminClient().from("financial_ledger").select("id,kind,amount_minor,created_at,orders(reference)").eq("organization_id",context.organizationId).in("kind",["estimated_withholding","actual_withholding"]).order("created_at",{ascending:false}).limit(100);return error?dbFailure(error):apiOk(data);}

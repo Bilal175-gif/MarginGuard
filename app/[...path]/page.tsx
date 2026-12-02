@@ -1,8 +1,9 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Workspace from "@/components/Workspace";
+import LiveWorkspace from "@/components/LiveWorkspace";
+import { adminClient, configured, userClient } from "@/lib/server";
 
 const routes = [
-  "login",
   "demo",
   "dashboard",
   "clerk/dashboard",
@@ -15,12 +16,17 @@ const routes = [
   "audit-logs",
   "settings",
 ];
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return routes.map((route) => ({ path: route.split("/") }));
-}
+export const dynamic = "force-dynamic";
 export default async function Page({ params }: { params: Promise<{ path: string[] }> }) {
   const page = (await params).path.join("/");
   if (!routes.includes(page)) notFound();
-  return <Workspace page={page} />;
+  if (page === "demo") return <Workspace page={page} />;
+  if (!configured()) return <LiveWorkspace page={page} unavailable />;
+  const client = await userClient();
+  const {data:{user}} = await client.auth.getUser();
+  if (!user) redirect("/login?next="+encodeURIComponent("/"+page));
+  const {data:member}=await adminClient().from("memberships").select("role").eq("user_id",user.id).limit(1).maybeSingle();
+  if (!member) redirect("/workspace/setup");
+  if (member.role === "clerk" && ["dashboard","reports","settings","audit-logs","tax-ledger"].includes(page)) redirect("/clerk/dashboard");
+  return <LiveWorkspace page={page} role={member.role} />;
 }

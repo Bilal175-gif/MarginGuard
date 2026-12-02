@@ -1,0 +1,6 @@
+import { NextRequest } from "next/server";
+import { z } from "zod";
+import { adminClient, apiError, apiOk, dbFailure, isResponse, requireContext } from "@/lib/server";
+import { minor } from "@/lib/finance";
+export async function GET(){const context=await requireContext();if(isResponse(context))return context;const{data,error}=await adminClient().from("products").select("id,sku,name,trusted_cost_minor,active").eq("organization_id",context.organizationId).order("name");return error?dbFailure(error):apiOk(data);}
+export async function POST(request:NextRequest){const context=await requireContext(true);if(isResponse(context))return context;let body:unknown;try{body=await request.json();}catch{return apiError(400,"Invalid JSON.");}const p=z.object({sku:z.string().trim().min(1).max(80),name:z.string().trim().min(1).max(120),cost:z.number().nonnegative()}).safeParse(body);if(!p.success)return apiError(422,"Invalid product.");let cost:number;try{cost=minor(p.data.cost);}catch{return apiError(422,"Invalid product cost.");}const{data,error}=await adminClient().from("products").insert({organization_id:context.organizationId,sku:p.data.sku,name:p.data.name,trusted_cost_minor:cost}).select("id").single();return error?dbFailure(error):apiOk(data,201);}

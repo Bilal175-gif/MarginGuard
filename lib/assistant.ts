@@ -95,7 +95,7 @@ export function getPageGuide(page: string): PageGuide {
     default:
       return {
         title: "MarginGuard Copilot",
-        summary: "Ask Mina AI anything in English or Roman Urdu — live profit, discounts, or a tour.",
+        summary: "Ask Mina anything in English or Roman Urdu — live profit, discounts, or a tour.",
         prompts: [
           "How do I use MarginGuard?",
           "What needs my attention right now?",
@@ -335,7 +335,7 @@ export function buildAssistantReply(rawQuery: string, page: string, data: Data):
 
   // 9. Workspace Summary / Attention / Profit / Default Greeting
   return {
-    text: `Hi! I'm Mina AI, your MarginGuard guide (currently viewing ${getPageGuide(page).title}).\n\nLive snapshot for ${data.policy.business}: Delivered revenue is ${pkr(stats.revenue)}, contribution profit is ${pkr(stats.profit)}, and ${pkr(stats.payoutGap)} in expected COD payouts remains unrecorded across ${stats.openExceptions.length} open exceptions.\n\nWant a 60-second visual tour, or want me to test a discount for you?`,
+    text: `Hi! I'm Mina, your MarginGuard guide (currently viewing ${getPageGuide(page).title}).\n\nLive snapshot for ${data.policy.business}: Delivered revenue is ${pkr(stats.revenue)}, contribution profit is ${pkr(stats.profit)}, and ${pkr(stats.payoutGap)} in expected COD payouts remains unrecorded across ${stats.openExceptions.length} open exceptions.\n\nWant a 60-second visual tour, or want me to test a discount for you?`,
     image: DEMO_VISUALS.hero,
     imageCaption: "MarginGuard live financial health snapshot",
     metrics: [

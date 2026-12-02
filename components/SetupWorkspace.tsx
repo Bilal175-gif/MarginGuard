@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import Link from "next/link";
+import Brand from "./Brand";
+import "./live.css";
+export default function SetupWorkspace(){const[name,setName]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false),router=useRouter();async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const response=await fetch("/api/workspace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name})});const body=await response.json();if(!response.ok)throw Error(body.error||"Could not create workspace.");router.push("/dashboard");router.refresh();}catch(err){setError(err instanceof Error?err.message:"Could not create workspace.");}finally{setBusy(false);}}return <main className="live-setup"><Link href="/"><Brand/></Link><div className="live-auth-card"><span className="live-kicker">ONE LAST STEP</span><h1>Create your organization</h1><p>Your organization keeps its orders, settlements and financial records separate from other teams.</p><form onSubmit={submit}><label>Organization name<input value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={100} required placeholder="Your store name"/></label>{error&&<div className="live-message" role="alert">{error}</div>}<button className="live-primary" disabled={busy}>{busy?"Creating…":"Create workspace →"}</button></form></div></main>}

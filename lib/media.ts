@@ -28,7 +28,7 @@ export const PERSONAS: Record<Role | "AI", PersonaMedia> = {
   },
   AI: {
     role: "AI",
-    name: "Mina AI",
+    name: "Mina",
     title: "MarginGuard Copilot",
     avatar: "/images/avatar-ai.jpg",
     badge: "24/7 Interactive Guide",

@@ -146,7 +146,7 @@ export default function AiAssistant({
                 className="mg-ai-bubble-go"
                 onClick={() => setOpen(true)}
               >
-                Hi! Need a quick tour or profit check? Ask Mina AI
+                Hi! Need a quick tour or profit check? Ask Mina
               </button>
               <button
                 type="button"
@@ -162,7 +162,7 @@ export default function AiAssistant({
             type="button"
             data-tour="ai-fab"
             className="mg-ai-fab"
-            aria-label="Open Mina AI Assistant"
+            aria-label="Open Mina Product Guide"
             onClick={() => setOpen(true)}
           >
             <span className="mg-ai-fab-pulse" aria-hidden="true" />
@@ -173,7 +173,7 @@ export default function AiAssistant({
       )}
 
       {open && (
-        <section className="mg-ai-drawer" aria-label="Mina AI Assistant">
+        <section className="mg-ai-drawer" aria-label="Mina Product Guide">
           <header className="mg-ai-head">
             <img src={PERSONAS.AI.avatar} alt={PERSONAS.AI.name} />
             <div className="mg-ai-head-info">
@@ -277,7 +277,7 @@ export default function AiAssistant({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Mina (English / Roman Urdu)…"
-              aria-label="Ask Mina AI"
+              aria-label="Ask Mina"
             />
             <button type="submit" aria-label="Send message">
               <Send size={15} />

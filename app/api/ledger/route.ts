@@ -1,0 +1,3 @@
+import { NextRequest } from "next/server";
+import { adminClient, apiOk, dbFailure, isResponse, requireContext } from "@/lib/server";
+export async function GET(request:NextRequest){const context=await requireContext(true);if(isResponse(context))return context;const page=Math.max(1,Number(request.nextUrl.searchParams.get("page")||1)||1);const limit=50;const{data,error,count}=await adminClient().from("financial_ledger").select("id,kind,amount_minor,created_at,orders(reference),courier_batches(reference)",{count:"exact"}).eq("organization_id",context.organizationId).order("created_at",{ascending:false}).range((page-1)*limit,page*limit-1);return error?dbFailure(error):apiOk({items:data,page,total:count||0});}

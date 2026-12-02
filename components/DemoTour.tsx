@@ -228,7 +228,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     target: '[data-tour="ai-fab"]',
-    title: "7. Meet Mina AI — Your Avatar Guide",
+    title: "7. Meet Mina — Your Avatar Guide",
     description:
       "Click Mina's avatar in the bottom-right corner anytime! Ask questions in English or Roman Urdu, calculate safe discounts, or check live discrepancies.",
   },
@@ -292,7 +292,7 @@ export function DemoShowcase({
           <div className="mg-demo-ai-pill">
             <img src={PERSONAS.AI.avatar} alt={PERSONAS.AI.name} />
             <span>
-              <b>Mina AI</b> · Interactive How-to-Use Walkthrough
+              <b>Mina</b> · Interactive How-to-Use Walkthrough
             </span>
           </div>
           <span className="mg-kicker">INTERACTIVE PRODUCT DEMO</span>
@@ -315,7 +315,7 @@ export function DemoShowcase({
               className="mg-btn-outline"
               onClick={() => onOpenAi(lang === "ur" ? "MarginGuard kaise use karein?" : "How do I use MarginGuard?")}
             >
-              <Sparkles size={15} /> {lang === "ur" ? "Mina AI se Poochhein" : "Ask Mina AI"}
+              <Sparkles size={15} /> {lang === "ur" ? "Mina se Poochhein" : "Ask Mina"}
             </button>
             <button
               type="button"
@@ -686,7 +686,7 @@ export function SpotlightTour({
           <img src={PERSONAS.AI.avatar} alt={PERSONAS.AI.name} />
           <div>
             <small>
-              Mina AI Guide · Step {step + 1} of {TOUR_STEPS.length}
+              Mina · Product Guide · Step {step + 1} of {TOUR_STEPS.length}
             </small>
             <b>{current.title}</b>
           </div>

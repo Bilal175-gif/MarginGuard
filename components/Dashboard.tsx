@@ -166,7 +166,7 @@ export default function Dashboard({
                   className="mg-btn-outline"
                   onClick={() => onOpenAi("What needs my attention right now?")}
                 >
-                  <Sparkles size={14} /> Ask Mina AI
+                  <Sparkles size={14} /> Ask Mina
                 </button>
               )}
             </div>

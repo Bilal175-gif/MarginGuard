@@ -60,7 +60,7 @@ export default function Login() {
             <div className="mg-login-ai-strip">
               <img src={PERSONAS.AI.avatar} alt={PERSONAS.AI.name} />
               <span>
-                <b>Mina AI Guide</b> is ready inside with a 60-second interactive walkthrough.
+                <b>Mina · Product Guide</b> is ready inside with a 60-second interactive walkthrough.
               </span>
             </div>
           </div>

@@ -6,7 +6,7 @@ export function Header({title,description,children}:{title:string;description:st
  return <header className="wf-head"><div><h1>{title}</h1><p>{description}</p></div><div className="wf-actions">{children}</div></header>
 }
 export function VisualGuide({image,title,description,onAskAi,prompt}:{image:string;title:string;description:string;onAskAi?:(p?:string)=>void;prompt?:string}) {
- return <section className="wf-visual-banner" aria-label={title}><img src={image} alt={title}/><div><h3>{title}</h3><p>{description}</p></div>{onAskAi&&<div className="wf-visual-actions"><button type="button" onClick={()=>onAskAi(prompt)}>Ask Mina AI</button></div>}</section>
+ return <section className="wf-visual-banner" aria-label={title}><img src={image} alt={title}/><div><h3>{title}</h3><p>{description}</p></div>{onAskAi&&<div className="wf-visual-actions"><button type="button" onClick={()=>onAskAi(prompt)}>Ask Mina</button></div>}</section>
 }
 export function Panel({title,sub,children}:{title:string;sub?:string;children:ReactNode}) {
  return <section className="wf-panel"><h2>{title}</h2>{sub && <p className="wf-sub">{sub}</p>}{children}</section>

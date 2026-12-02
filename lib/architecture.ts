@@ -1,53 +1,45 @@
-/** Planned HTTP boundary. All amounts are integer PKR paisa. */
+/** API routes present in the repository. Deployment requires Supabase configuration. */
 export type Method = "GET" | "POST" | "PATCH";
-export type ApiResult<T> = { requestId: string; data: T } | { requestId: string; error: { code: string; message: string } };
-export type Contract = {
-  method: Method; path: string; purpose: string; ownerOnly: boolean;
-  request: Record<string, unknown>; response: unknown; validation: string;
-};
-const order = { reference: "LG-10482", tracking: "TR-10482", courierId: "courier-demo", payment: "COD", taxpayer: "active", items: [{ productId: "product-demo", quantity: 1, unitPrice: 400000, unitCost: 280000 }], discount: 0, shipping: 22000, packaging: 5000, other: 0 };
-const policy = { minimumProfit: 0, minimumMarginBps: 500 };
-const batch = { courierId: "courier-demo", reference: "NOV-07", lines: [{ tracking: "TR-10482", amount: 370000 }] };
-const page = { limit: 25, cursor: null };
-const list = (item: unknown) => ({ items: [item], nextCursor: null });
-function define(method: Method, path: string, purpose: string, request: Record<string, unknown>, response: unknown, validation: string, ownerOnly = false): Contract {
-  return { method, path: "/api/" + path, purpose, request, response, validation, ownerOnly };
-}
-export const endpoints = [
-  define("GET","auth/session","Read session",{}, { role: "owner", organizationId: "demo-org" },"Valid session and active membership."),
-  define("GET","dashboard/summary","Summarize period",{from:"2026-11-01",to:"2026-11-30"},{revenue:400000, profit:85000},"Ordered ISO dates. Clerk receives operational counts only."),
-  define("GET","orders","List orders",page,list({reference:order.reference}),"Cursor must belong to tenant. Limit 1–100."),
-  define("POST","orders","Register order",order,{id:"order-demo",reference:order.reference},"Unique reference, positive quantity, valid costs and margin."),
-  define("GET","orders/:id","Read order",{},order,"Tenant-owned order identifier."),
-  define("PATCH","orders/:id","Edit draft",{discount:2000,version:1},{...order,discount:2000,version:2},"Editable state, matching version and policy compliance."),
-  define("POST","orders/import","Import order rows",{rows:[order]},{accepted:1,errors:[]},"Validate every normalized row and reject duplicate references."),
-  define("GET","courier-batches","List courier batches",page,list({reference:batch.reference}),"Bounded cursor pagination."),
-  define("POST","courier-batches","Register settlement",batch,{id:"batch-demo",rowCount:1},"Tenant courier, unique batch reference and nonnegative receipt."),
-  define("POST","courier-batches/import","Import a payout batch",{...batch},{accepted:1,errors:[]},"Bounded file, allowed columns and unique source line IDs."),
-  define("GET","reconciliation","List reconciliation results",page,list({id:"rec-demo",variance:0,status:"matched"}),"Allowed status and tenant-scoped cursor."),
-  define("GET","reconciliation/:id","Inspect a match",{},{id:"rec-demo",actual:370000,expected:370000,variance:0},"Tenant-owned reconciliation identifier."),
-  define("POST","reconciliation/run","Compare courier receipts",{batchId:"batch-demo"},{matched:1,exceptions:0},"Existing tenant batch and unique posting key."),
-  define("POST","margins/validate","Evaluate proposed discount",order,{approved:true,profit:85000,estimatedTax:8000},"Valid order inputs and active policy version."),
-  define("GET","ledger","Read financial postings",page,list({kind:"receipt",amount:370000}),"Immutable postings in selected period.",true),
-  define("GET","tax-ledger","Read withholding estimates",page,list({rateBps:200,amount:8000}),"Known payment method and taxpayer status.",true),
-  define("GET","reports","Aggregate financial results",{from:"2026-11-01",to:"2026-11-30"},{revenue:400000,profit:85000},"Ordered dates and bounded period.",true),
-  define("GET","audit-logs","Read financial activity",page,list({action:"order.created",resource:"order-demo"}),"Tenant-scoped cursor and valid action filter.",true),
-  define("GET","settings/margin-policy","Read margin policy",{},policy,"Active membership in requested organization.",true),
-  define("PATCH","settings/margin-policy","Version margin policy",{...policy,version:1},{...policy,version:2},"Nonnegative profit, margin 0–10000 bps and matching version.",true),
+export type Contract = { method: Method; path: string; purpose: string; ownerOnly: boolean; request: Record<string, unknown>; response: unknown; validation: string };
+const exampleOrder = {reference:"MG-10428",tracking:"PK8076001",productId:"<product UUID>",courierId:"<courier UUID>",channel:"Storefront",date:"2026-12-02",status:"Delivered",method:"COD",taxpayer:"Active",quantity:1,price:3490,discount:349,packaging:65,other:45,returnFee:0,stockLoss:0};
+function route(method:Method,path:string,purpose:string,request:Record<string,unknown>,response:unknown,validation:string,ownerOnly=false):Contract{return {method,path:"/api/"+path,purpose,request,response,validation,ownerOnly};}
+export const endpoints:Contract[]=[
+ route("GET","health","Deployment configuration status",{},{status:"configuration_required"},"No secrets or user data are returned."),
+ route("GET","auth/session","Authenticated session and membership",{},{authenticated:true,membership:{role:"owner"}},"Supabase verified user; membership read from PostgreSQL."),
+ route("POST","workspace","Create an organization",{name:"Example Store"},{organizationId:"<UUID>"},"Verified account can create only its first organization."),
+ route("GET","dashboard/summary","Live financial summary",{},{orders:3,revenueMinor:349000},"Verified tenant membership."),
+ route("GET","orders","Search and paginate orders",{page:1,q:"MG-10428"},{items:[],total:0},"Bounded to 100 rows and the authenticated organization."),
+ route("POST","orders","Create validated order",exampleOrder,{id:"<UUID>"},"Trusted cost, courier fee, tax snapshot and policy calculated on server."),
+ route("GET","orders/:id","Read one order",{},{id:"<UUID>"},"Tenant-owned UUID."),
+ route("GET","products","List trusted products",{},[],"Tenant membership."),
+ route("POST","products","Create trusted product",{sku:"SKU-1",name:"Canvas bag",cost:1800},{id:"<UUID>"},"Business Owner only.",true),
+ route("GET","couriers","List agreed fee schedules",{},[],"Tenant membership."),
+ route("GET","courier-batches","List settlement batches",{page:1},{items:[],total:0},"Tenant membership and bounded page."),
+ route("POST","courier-batches","Record settlement atomically",{reference:"ST-001",courierId:"<UUID>",date:"2026-12-02",items:[{tracking:"PK8076001",actual:2972,deductions:180,withholding:0,partial:false}]},{id:"<UUID>"},"Unique reference and import fingerprint; nonnegative paisa amounts."),
+ route("GET","reconciliation","Read saved comparisons",{page:1},{items:[],total:0},"Tenant membership."),
+ route("POST","reconciliation/run","Compare orders and settlements",{},{matched:0,exceptions:0},"Settlement aging and existing finance engine; upsert on stable key."),
+ route("PATCH","reconciliation/:id","Add investigation note or resolve",{note:"Courier contacted",resolved:false},{id:"<UUID>"},"Tenant-owned discrepancy; resolution audit recorded."),
+ route("POST","margins/validate","Server margin decision",exampleOrder,{approved:true},"Trusted costs and owner policy; no browser-supplied totals."),
+ route("GET","ledger","Read immutable postings",{page:1},{items:[],total:0},"Business Owner only.",true),
+ route("GET","tax-ledger","Read withholding entries",{},[],"Business Owner only.",true),
+ route("GET","reports","Monthly summary",{},[],"Business Owner only.",true),
+ route("GET","audit-logs","Read activity history",{},[],"Business Owner only.",true),
+ route("GET","settings/margin-policy","Read margin thresholds",{},{min_profit_minor:0,min_margin_bps:0},"Tenant membership."),
+ route("PATCH","settings/margin-policy","Update margin thresholds",{minProfit:500,minMargin:15},{min_profit_minor:50000},"Business Owner only.",true),
 ];
-export const entities: Record<string, { fields: string; parents: string[] }> = {
-  organizations: { fields:"name, currency", parents:[] },
-  profiles: { fields:"display_name, auth_user_id", parents:[] },
-  organization_members: { fields:"role, active", parents:["organizations","profiles"] },
-  products: { fields:"sku, unit_cost", parents:["organizations"] },
-  couriers: { fields:"name, fee_schedule", parents:["organizations"] },
-  tax_rules: { fields:"version, status, payment, rate_bps, effective_at", parents:["organizations"] },
-  margin_policies: { fields:"version, minimum_profit, minimum_margin_bps", parents:["organizations"] },
-  orders: { fields:"reference, tracking, status, policy_snapshot", parents:["organizations","couriers","margin_policies","tax_rules"] },
-  order_items: { fields:"quantity, unit_price, unit_cost_snapshot", parents:["orders","products"] },
-  courier_batches: { fields:"reference, idempotency_key, received_at", parents:["organizations","couriers"] },
-  settlement_items: { fields:"source_line, tracking, actual_payout", parents:["courier_batches"] },
-  reconciliation_records: { fields:"expected_payout, variance, resolution", parents:["orders","settlement_items"] },
-  ledger_entries: { fields:"event_key, account, signed_amount, reverses_id", parents:["organizations","orders","reconciliation_records"] },
-  audit_logs: { fields:"request_id, action, resource, result, recorded_at", parents:["organizations","organization_members"] },
+export const entities:Record<string,{fields:string;parents:string[]}>= {
+ organizations:{fields:"id, name, created_at",parents:[]},
+ profiles:{fields:"id, display_name",parents:[]},
+ memberships:{fields:"organization_id, user_id, role",parents:["organizations","profiles"]},
+ margin_policies:{fields:"organization_id, min_profit_minor, min_margin_bps, rates",parents:["organizations"]},
+ products:{fields:"organization_id, sku, trusted_cost_minor",parents:["organizations"]},
+ couriers:{fields:"organization_id, name, settlement_days, agreed_fee_minor",parents:["organizations"]},
+ orders:{fields:"reference, tracking, financial snapshots",parents:["organizations","products","couriers"]},
+ order_items:{fields:"quantity, unit_price_minor, unit_cost_minor",parents:["orders","products"]},
+ courier_batches:{fields:"reference, settled_on, import_hash",parents:["organizations","couriers"]},
+ settlement_items:{fields:"tracking, actual_minor, deductions_minor, partial",parents:["courier_batches"]},
+ reconciliation_records:{fields:"expected_minor, actual_minor, variance_minor, status, note",parents:["orders"]},
+ financial_ledger:{fields:"kind, signed amount_minor, unique source_key",parents:["organizations","orders","courier_batches"]},
+ audit_logs:{fields:"actor_id, action, resource, details",parents:["organizations","profiles"]},
+ invitations:{fields:"email, role, token_hash, expires_at",parents:["organizations","profiles"]},
 };
