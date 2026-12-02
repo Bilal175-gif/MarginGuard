@@ -17,6 +17,7 @@ const routes = [
   "settings",
 ];
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export default async function Page({ params }: { params: Promise<{ path: string[] }> }) {
   const page = (await params).path.join("/");
   if (!routes.includes(page)) notFound();
