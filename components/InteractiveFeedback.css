@@ -1,4 +1,4 @@
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (any-hover: hover) and (any-pointer: fine) {
   html.mg-custom-cursor-active,
   html.mg-custom-cursor-active * {
     cursor: none !important;
@@ -85,6 +85,15 @@
 .mg-cursor-ring.is-hovering .mg-cursor-plus {
   opacity: 1;
   transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-cursor-dot,
+  .mg-cursor-ring,
+  .mg-cursor-ring-visual,
+  .mg-cursor-plus {
+    transition: none !important;
+  }
 }
 
 .mg-haptics-pill {

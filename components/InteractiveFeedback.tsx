@@ -29,6 +29,7 @@ function getInteractiveTarget(target: EventTarget | null): HTMLElement | null {
 
 export function InteractiveFeedback() {
   const [cursorSupported, setCursorSupported] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -45,13 +46,13 @@ export function InteractiveFeedback() {
   }, [hapticsActive]);
 
   useEffect(() => {
-    const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const pointerQuery = window.matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const updateSupport = () => {
-      const enabled = pointerQuery.matches && !motionQuery.matches;
+      const enabled = pointerQuery.matches;
       setCursorSupported(enabled);
-      document.documentElement.classList.toggle("mg-custom-cursor-active", enabled);
+      setReducedMotion(motionQuery.matches);
       if (!enabled) {
         setVisible(false);
         setHovering(false);
@@ -69,6 +70,13 @@ export function InteractiveFeedback() {
       document.documentElement.classList.remove("mg-custom-cursor-active");
     };
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      "mg-custom-cursor-active",
+      cursorSupported && visible
+    );
+  }, [cursorSupported, visible]);
 
   const ensureAudioContext = (): AudioContext | null => {
     if (typeof window === "undefined") return null;
@@ -167,8 +175,13 @@ export function InteractiveFeedback() {
     let rafId = 0;
 
     const tick = () => {
-      ringX += (targetX - ringX) * 0.15;
-      ringY += (targetY - ringY) * 0.15;
+      if (reducedMotion) {
+        ringX = targetX;
+        ringY = targetY;
+      } else {
+        ringX += (targetX - ringX) * 0.15;
+        ringY += (targetY - ringY) * 0.15;
+      }
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
@@ -221,7 +234,7 @@ export function InteractiveFeedback() {
       document.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("blur", onMouseLeave);
     };
-  }, [cursorSupported]);
+  }, [cursorSupported, reducedMotion]);
 
   const toggleHaptics = () => {
     const next = !hapticsActive;
